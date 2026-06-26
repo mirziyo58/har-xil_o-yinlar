@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No WiFi Games Hub — 10 ta O'yin 1 da</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sidebar">
+        <div id="sidebar-title">🎮 NO WIFI HUB</div>
+        <button class="menu-btn active" onclick="switchGame(1)">1. Dino Run (Offline)</button>
+        <button class="menu-btn" onclick="switchGame(2)">2. Klassik Iloncha</button>
+        <button class="menu-btn" onclick="switchGame(3)">3. X va O (Tic-Tac-Toe)</button>
+        <button class="menu-btn" onclick="switchGame(4)">4. Pop It Clicker</button>
+        <button class="menu-btn" onclick="switchGame(5)">5. Xotira Mashqi</button>
+        <button class="menu-btn" onclick="switchGame(6)">6. Tosh Qaychi Qog'oz</button>
+        <button class="menu-btn" onclick="switchGame(7)">7. Sonni Top</button>
+        <button class="menu-btn" onclick="switchGame(8)">8. Matematik Tezkorlik</button>
+        <button class="menu-btn" onclick="switchGame(9)">9. Rangni Top (Mantiq)</button>
+        <button class="menu-btn" onclick="switchGame(10)">10. Blokdan Sakrash</button>
+    </div>
+
+    <div id="game-container">
+
+        <div id="game1" class="game-wrapper active">
+            <h2>1. Dino Run</h2>
+            <div class="score-board" id="dino-score">Ball: 0</div>
+            <canvas id="dinoCanvas" width="500" height="200"></canvas>
+            <p style="margin-top:10px; font-size:12px; color:#aaa;">Sakrash uchun: Probel yoki Ekran</p>
+        </div>
+
+        <div id="game2" class="game-wrapper">
+            <h2>2. Klassik Iloncha</h2>
+            <div class="score-board" id="snake-score">Ball: 0</div>
+            <canvas id="snakeCanvas" width="400" height="400"></canvas>
+        </div>
+
+        <div id="game3" class="game-wrapper">
+            <h2>3. X va O O'yini</h2>
+            <div class="score-board" id="ttt-status">X ning navbati</div>
+            <div class="grid-3x3" id="ttt-board"></div>
+            <button class="btn" onclick="resetTTT()">Qayta boshlash</button>
+        </div>
+
+        <div id="game4" class="game-wrapper">
+            <h2>4. Pop It Clicker</h2>
+            <div class="score-board" id="click-score">Bosishlar soni: 0</div>
+            <button class="click-btn" id="clicker-target" onclick="doClick()">POP!</button>
+        </div>
+
+        <div id="game5" class="game-wrapper">
+            <h2>5. Xotira Mashqi</h2>
+            <div class="score-board">Hamma juftlikni toping!</div>
+            <div class="memory-grid" id="memory-board"></div>
+            <button class="btn" onclick="resetMemory()">Aralashtirish</button>
+        </div>
+
+        <div id="game6" class="game-wrapper">
+            <h2>6. Tosh, Qaychi, Qog'oz</h2>
+            <div class="score-board" id="rps-result">Tanlang!</div>
+            <div>
+                <button class="rps-btn" onclick="playRPS('✊')">✊</button>
+                <button class="rps-btn" onclick="playRPS('✌️')">✌️</button>
+                <button class="rps-btn" onclick="playRPS('✋')">✋</button>
+            </div>
+        </div>
+
+        <div id="game7" class="game-wrapper">
+            <h2>7. 1 dan 100 gacha Sonni Top</h2>
+            <div class="score-board" id="guess-hint">Omadingizni sinab ko'ring!</div>
+            <input type="number" id="guess-input" style="padding:10px; font-size:18px; width:100px; text-align:center;">
+            <button class="btn" onclick="checkGuess()">Tekshirish</button>
+        </div>
+
+        <div id="game8" class="game-wrapper">
+            <h2>8. Matematik Tezkorlik</h2>
+            <div class="score-board" id="math-score">Ball: 0</div>
+            <div id="math-quest" style="font-size:32px; margin-bottom:15px;">2 + 2 = ?</div>
+            <div id="math-options"></div>
+        </div>
+
+        <div id="game9" class="game-wrapper">
+            <h2>9. Rangni Top (RGB)</h2>
+            <div class="score-board" id="color-target" style="font-size:22px; letter-spacing:1px;">RGB(0,0,0)</div>
+            <div id="color-options" style="display:flex; gap:15px;"></div>
+        </div>
+
+        <div id="game10" class="game-wrapper">
+            <h2>10. Blokdan Sakrash</h2>
+            <div class="score-board" id="bj-score">Ball: 0</div>
+            <canvas id="bjCanvas" width="500" height="200"></canvas>
+            <p style="margin-top:10px; font-size:12px; color:#aaa;">Sakrash uchun: Probel yoki Sichqoncha</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
